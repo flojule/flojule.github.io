@@ -35,7 +35,7 @@ const photoSrc = (await getImage({ src: photo, width: 1200, format: "webp" })).s
       <h2 id="about-name" class="text-lg font-semibold leading-snug">{name}</h2>
       {/* One line per " | " segment. */}
       <p class="text-sm text-base-content/70">{headline.split(" | ").map((line) => <span class="block">{line}</span>)}</p>
-      {location && <p class="text-sm text-base-content/55">{location}</p>}
+      {location && <p class="text-sm text-base-content/70">{location}</p>}
     </div>
   </div>
 
@@ -58,9 +58,9 @@ const photoSrc = (await getImage({ src: photo, width: 1200, format: "webp" })).s
                 <p class="text-sm font-medium">{entry.school}</p>
               )
             }
-            <p class="whitespace-nowrap font-mono text-xs text-base-content/55">{entry.year}</p>
+            <p class="whitespace-nowrap font-mono text-xs text-base-content/70">{entry.year}</p>
           </div>
-          <p class="text-xs text-base-content/60">{entry.degree}</p>
+          <p class="text-xs text-base-content/70">{entry.degree}</p>
         </li>
       ))}
     </ul>

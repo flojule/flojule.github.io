@@ -145,9 +145,9 @@ const imageUrl = new URL(image, Astro.url).href;
       </div>
     </header>
 
-    <div class:list={["flex-1", contentClass]}>
+    <main class:list={["flex-1", contentClass]}>
       <slot />
-    </div>
+    </main>
 
     <footer class="safe-bottom-inset footer-safe-height relative mt-auto -mt-2 overflow-hidden bg-base-200">
       <Image
@@ -161,28 +161,24 @@ const imageUrl = new URL(image, Astro.url).href;
         decoding="async"
         class="absolute inset-0 h-full w-full object-cover object-top opacity-80"
       />
-      <p class="absolute bottom-2 right-3 z-10 text-[11px] text-base-content/50">
+      <p class="absolute bottom-2 right-3 z-10 text-[11px] text-base-content/80">
         © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
       </p>
     </footer>
 
     <PhotoLightbox />
 
-    <div
-      class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4"
-      data-pdf-overlay
-      role="dialog"
-      aria-modal="true"
-      aria-label="PDF viewer"
-    >
+    <dialog class="overlay-dialog bg-black/70" data-pdf-overlay aria-label="PDF viewer">
       <button
         type="button"
         class="absolute inset-0 h-full w-full cursor-default"
-        aria-label="Close PDF viewer"
+        tabindex="-1"
+        aria-hidden="true"
         data-pdf-overlay-close
       ></button>
-      <div class="pdf-overlay-frame relative z-10">
-        <div class="surface-card relative h-full w-full border border-base-300 bg-base-100 shadow-2xl">
+      <div class="pdf-overlay-frame relative z-10 flex flex-col gap-2">
+        <button type="button" class="btn btn-sm self-end" autofocus data-pdf-overlay-close>Close</button>
+        <div class="surface-card relative min-h-0 w-full flex-1 border border-base-300 bg-base-100 shadow-2xl">
           <object
             type="application/pdf"
             class="h-full w-full"
@@ -203,11 +199,11 @@ const imageUrl = new URL(image, Astro.url).href;
           </object>
         </div>
       </div>
-    </div>
+    </dialog>
 
     {/* Smooth Scroll */}
     <script>
-      import { closeOverlay, isOverlayOpen, openOverlay } from "../lib/overlay";
+      import { closeOverlay, openOverlay } from "../lib/overlay";
 
       const baseUrl = import.meta.env.BASE_URL ?? "/";
 
@@ -249,22 +245,14 @@ const imageUrl = new URL(image, Astro.url).href;
         const triggers = document.querySelectorAll("[data-pdf-overlay-open]");
 
         if (
-          !(overlay instanceof HTMLElement) ||
+          !(overlay instanceof HTMLDialogElement) ||
           !(objectEl instanceof HTMLObjectElement) ||
           !(fallbackLink instanceof HTMLAnchorElement)
         ) {
           return;
         }
 
-        let lastTrigger: HTMLElement | null = null;
-
-        const close = () => {
-          closeOverlay(overlay);
-
-          if (lastTrigger instanceof HTMLElement) {
-            lastTrigger.focus();
-          }
-        };
+        const close = () => closeOverlay(overlay);
 
         const openPdf = (trigger: HTMLElement, event: Event) => {
           // Let users open in a new tab/window using modifiers.
@@ -283,7 +271,6 @@ const imageUrl = new URL(image, Astro.url).href;
           if (!href) return;
 
           event?.preventDefault?.();
-          lastTrigger = trigger;
 
           objectEl.setAttribute("data", withViewerParams(href));
           fallbackLink.href = href;
@@ -304,14 +291,6 @@ const imageUrl = new URL(image, Astro.url).href;
           button.addEventListener("click", close);
         });
       };
-
-      // Bound once at module scope. Registering it inside init() would stack a
-      // new listener — closed over a detached overlay — on every navigation.
-      document.addEventListener("keydown", (event) => {
-        if (event.key !== "Escape") return;
-        const overlay = document.querySelector("[data-pdf-overlay]");
-        if (isOverlayOpen(overlay)) closeOverlay(overlay);
-      });
 
       // Autoplay videos carry a `data-autoplay` marker + preload="none" so the
       // static HTML never starts downloads. JS then autoplays whatever is in

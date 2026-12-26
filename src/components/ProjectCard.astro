@@ -71,7 +71,7 @@ const poster = project.data.video
       <a href={href} class="transition-colors group-hover:text-primary">{project.data.title}</a>
     </h3>
     <p class="text-sm text-base-content/75">{project.data.description}</p>
-    <div class="mt-auto flex items-center justify-between gap-3 pt-0.5 font-mono text-xs text-base-content/55">
+    <div class="mt-auto flex items-center justify-between gap-3 pt-0.5 font-mono text-xs text-base-content/70">
       <span>
         <time>{formatPeriod(project.data.startDate, project.data.endDate)}</time>
         {teamLabel && <><span aria-hidden="true"> · </span><span>{teamLabel}</span></>}
@@ -94,7 +94,7 @@ const poster = project.data.video
       </span>
     </div>
     {/* Wraps between skills, never inside one, so no skill is cut off. */}
-    <p class="flex flex-wrap gap-x-1.5 text-xs text-base-content/55">
+    <p class="flex flex-wrap gap-x-1.5 text-xs text-base-content/70">
       {cardSkills.map((skill, i) => <span class="whitespace-nowrap">{i > 0 && <span aria-hidden="true">· </span>}{skill}</span>)}
     </p>
   </div>
