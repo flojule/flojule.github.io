@@ -1,6 +1,6 @@
 ---
 title: "Stair-climbing wheelchair"
-description: "Stair-climbing wheelchair prototype."
+description: "Articulated 4WD chassis, self-leveling seat, and driver assist."
 image: "./bob_stairs.webp"
 imagePosition: "center 15%"
 startDate: "2026-04-01"
@@ -12,129 +12,352 @@ cardVideo: "/videos/flowheely/bob_rider_4x_labeled_card.webm"
 
 import { Image } from "astro:assets";
 import miniwheelyImg from "./miniwheely.webp";
-import flowheelyImg from "./flowheely.webp";
+import flowheelyPhotoImg from "./flowheely.webp";
 import climbImg from "./climb.webp";
 import descentImg from "./descent.webp";
 import gamepadImg from "./gamepad.webp";
 import chairImg from "./chair.webp";
+import bobStairsImg from "./bob_stairs.webp";
 
-<figure class="my-6 w-full">
-  <video data-autoplay muted loop playsinline preload="none" poster="/videos/flowheely/upndown.webp" width="1280" height="720" data-figure-img>
+## Overview
+
+<div class="my-6 flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-6">
+  <figure class="m-0 w-full shrink-0 sm:w-2/5">
+    <Image
+      src={bobStairsImg}
+      alt="Bob on the stair-climbing platform on a staircase"
+      class="w-full"
+      loading="lazy"
+      decoding="async"
+      data-figure-img
+    />
+    <figcaption>
+      Bob going down the stairs
+    </figcaption>
+  </figure>
+
+  <div class="min-w-0 flex-1">
+
+A stair-climbing platform for wheelchairs and other applications, on a 4WD articulated chassis with a self-leveling seat and driver assist. Designed and built from scratch: mechanics, ROS 2 software, controls, and computer vision.
+
+  </div>
+</div>
+
+## Subscale platform
+
+A 1/4-scale platform to validate the articulated-chassis concept.
+
+<div class="my-6 flex max-w-full items-start gap-4">
+  <figure class="m-0 min-w-0 basis-0 grow-[64]">
+    <Image
+      src={miniwheelyImg}
+      alt="Subscale development platforms"
+      class="w-full"
+      loading="lazy"
+      decoding="async"
+      data-figure-img
+    />
+    <figcaption>
+      Subscale kinematic demonstrator (left) and concept demonstrator (right)
+    </figcaption>
+  </figure>
+  <figure class="m-0 min-w-0 basis-0 grow-[27]">
+    <video
+      poster="/videos/flowheely/miniwheely.webp"
+      data-autoplay
+      muted
+      loop
+      playsinline
+      preload="none"
+      width="360"
+      height="640"
+      data-figure-img
+    >
+      <source src="/videos/flowheely/miniwheely.webm" type='video/webm; codecs="vp9"' />
+    </video>
+    <figcaption>
+      Closed-loop yaw-joint control
+    </figcaption>
+  </figure>
+</div>
+
+## Full-scale platform
+
+Stair climbing and maneuvering, tested on hardware and in simulation.
+
+<div class="mx-auto my-6 flex w-full max-w-full flex-wrap justify-center gap-4 sm:w-4/5">
+  <figure class="w-[calc(50%-0.5rem)]">
+    <video
+      poster="/videos/flowheely/test_drive.webp"
+      data-autoplay
+      muted
+      loop
+      playsinline
+      preload="none"
+      width="480"
+      height="854"
+      data-figure-img
+    >
+      <source src="/videos/flowheely/test_drive.webm" type='video/webm; codecs="vp9"' />
+    </video>
+    <figcaption>
+      Full-scale platform with small wheels
+    </figcaption>
+  </figure>
+  <figure class="w-[calc(50%-0.5rem)]">
+    <video
+      poster="/videos/flowheely/webapp_sim.webp"
+      data-autoplay
+      muted
+      loop
+      playsinline
+      preload="none"
+      width="480"
+      height="854"
+      data-figure-img
+    >
+      <source src="/videos/flowheely/webapp_sim.webm" type='video/webm; codecs="vp9"' />
+    </video>
+    <figcaption>
+      Simulation and webapp control
+    </figcaption>
+  </figure>
+</div>
+
+<div class="mx-auto my-6 flex w-full max-w-full flex-wrap justify-center gap-4 sm:w-4/5">
+  <figure class="w-[calc(50%-0.5rem)]">
+    <video
+      poster="/videos/flowheely/loop.webp"
+      data-autoplay
+      muted
+      loop
+      playsinline
+      preload="none"
+      width="854"
+      height="480"
+      data-figure-img
+    >
+      <source src="/videos/flowheely/loop.webm" type='video/webm; codecs="vp9"' />
+    </video>
+    <figcaption>
+      Driving up and down the stairs
+    </figcaption>
+  </figure>
+  <figure class="w-[calc(50%-0.5rem)]">
+    <video
+      poster="/videos/flowheely/stairs.webp"
+      data-autoplay
+      muted
+      loop
+      playsinline
+      preload="none"
+      width="854"
+      height="480"
+      data-figure-img
+    >
+      <source src="/videos/flowheely/stairs.webm" type='video/webm; codecs="vp9"' />
+    </video>
+    <figcaption>
+      Close-up
+    </figcaption>
+  </figure>
+</div>
+
+### Wheelchair integration
+The seat self-levels to stay horizontal on stairs.
+
+<div class="mx-auto my-6 flex w-full max-w-full items-start justify-center gap-4 sm:w-4/5">
+  <figure class="m-0 min-w-0 basis-0 grow-[3]">
+    <video
+      poster="/videos/flowheely/wheelchair.webp"
+      data-autoplay
+      muted
+      loop
+      playsinline
+      preload="none"
+      width="1080"
+      height="1920"
+      data-figure-img
+    >
+      <source src="/videos/flowheely/wheelchair.webm" type='video/webm; codecs="vp9"' />
+    </video>
+    <figcaption>
+      It's a wheelchair!
+    </figcaption>
+  </figure>
+  <figure class="m-0 min-w-0 basis-0 grow-[4]">
+    <Image
+      src={flowheelyPhotoImg}
+      alt="Flowheely full-scale platform"
+      class="w-full"
+      loading="lazy"
+      decoding="async"
+      data-figure-img
+    />
+    <figcaption>
+      Full-scale wheelchair
+    </figcaption>
+  </figure>
+</div>
+
+<div class="mx-auto my-6 flex w-full max-w-full items-start justify-center gap-4 sm:w-4/5">
+  <figure class="m-0 min-w-0 basis-0 grow">
+    <Image
+      src={climbImg}
+      alt="Flowheely climbing stairs"
+      class="w-full"
+      loading="lazy"
+      decoding="async"
+      data-figure-img
+    />
+    <figcaption>
+      Climbing
+    </figcaption>
+  </figure>
+  <figure class="m-0 min-w-0 basis-0 grow">
+    <Image
+      src={descentImg}
+      alt="Flowheely descending stairs"
+      class="w-full"
+      loading="lazy"
+      decoding="async"
+      data-figure-img
+    />
+    <figcaption>
+      Descending
+    </figcaption>
+  </figure>
+</div>
+
+<figure class="mx-auto my-6 w-full max-w-full sm:w-4/5">
+  <video
+      poster="/videos/flowheely/upndown.webp"
+    data-autoplay
+    muted
+    loop
+    playsinline
+    preload="none"
+    width="1280"
+    height="720"
+    data-figure-img
+  >
     <source src="/videos/flowheely/upndown.webm" type='video/webm; codecs="vp9"' />
   </video>
-  <figcaption>Stairs (8x speed)</figcaption>
+  <figcaption>
+    Climbing up and down the stairs. Seat auto-leveling in development. (8x speed)
+  </figcaption>
 </figure>
 
-<div class="my-6 grid items-start gap-4 grid-cols-2">
+### Advanced Driver-Assistance System (ADAS)
 
-<figure class="m-0">
-  <video data-autoplay muted loop playsinline preload="none" poster="/videos/flowheely/loop.webp" width="854" height="480" data-figure-img>
-    <source src="/videos/flowheely/loop.webm" type='video/webm; codecs="vp9"' />
-  </video>
-  <figcaption>Up and down</figcaption>
+Detects stairs, keeps the vehicle square with the steps, and avoids obstacles.
+
+<figure class="mx-auto my-6 w-full max-w-full sm:w-3/5">
+  <Image
+    src={gamepadImg}
+    alt="Gamepad with phone-mounted driver interface, platform in the background"
+    class="w-full"
+    loading="lazy"
+    decoding="async"
+    data-figure-img
+  />
+  <figcaption>
+    Driver interface: gamepad with phone-mounted webapp
+  </figcaption>
 </figure>
 
-<figure class="m-0">
-  <video data-autoplay muted loop playsinline preload="none" poster="/videos/flowheely/stairs.webp" width="854" height="480" data-figure-img>
-    <source src="/videos/flowheely/stairs.webm" type='video/webm; codecs="vp9"' />
-  </video>
-  <figcaption>Close-up</figcaption>
-</figure>
-
-<figure class="m-0">
-  <video data-autoplay muted loop playsinline preload="none" poster="/videos/flowheely/bob_rider.webp" width="854" height="480" data-figure-img>
-    <source src="/videos/flowheely/bob_rider.webm" type='video/webm; codecs="vp9"' />
-  </video>
-  <figcaption>Outdoors</figcaption>
-</figure>
-
-<figure class="m-0">
-  <video data-autoplay muted loop playsinline preload="none" poster="/videos/flowheely/bob_crawler.webp" width="854" height="480" data-figure-img>
-    <source src="/videos/flowheely/bob_crawler.webm" type='video/webm; codecs="vp9"' />
-  </video>
-  <figcaption>Rough ground</figcaption>
-</figure>
-
-</div>
-
-<div class="my-6 grid items-start gap-4 grid-cols-2 sm:grid-cols-3">
-
-<figure class="m-0">
-  <Image src={climbImg} alt="Climbing" class="w-full" data-figure-img />
-  <figcaption>Climbing</figcaption>
-</figure>
-
-<figure class="m-0">
-  <Image src={descentImg} alt="Descending" class="w-full" data-figure-img />
-  <figcaption>Descending</figcaption>
-</figure>
-
-<figure class="m-0">
-  <video data-autoplay muted loop playsinline preload="none" poster="/videos/flowheely/wheelchair.webp" width="1080" height="1920" data-figure-img>
-    <source src="/videos/flowheely/wheelchair.webm" type='video/webm; codecs="vp9"' />
-  </video>
-  <figcaption>Indoors</figcaption>
-</figure>
-
-<figure class="m-0">
-  <Image src={flowheelyImg} alt="Full scale" class="w-full" data-figure-img />
-  <figcaption>Full scale</figcaption>
-</figure>
-
-<figure class="m-0">
-  <Image src={chairImg} alt="Seat" class="w-full" data-figure-img />
-  <figcaption>Seat</figcaption>
-</figure>
-
-<figure class="m-0">
-  <Image src={gamepadImg} alt="Controller" class="w-full" data-figure-img />
-  <figcaption>Controller</figcaption>
-</figure>
-
-</div>
-
-<figure class="my-6 w-full">
-  <video data-autoplay muted loop playsinline preload="none" poster="/videos/flowheely/phone_console.webp" width="1920" height="948" data-figure-img>
+<figure class="mx-auto my-6 w-full max-w-full sm:w-4/5">
+  <video
+      poster="/videos/flowheely/phone_console.webp"
+    data-autoplay
+    muted
+    loop
+    playsinline
+    preload="none"
+    width="1920"
+    height="948"
+    data-figure-img
+  >
     <source src="/videos/flowheely/phone_console.webm" type='video/webm; codecs="vp9"' />
   </video>
-  <figcaption>Console</figcaption>
+  <figcaption>
+    Driver console with stair assist on
+  </figcaption>
 </figure>
 
-<figure class="my-6 w-full">
-  <video data-autoplay muted loop playsinline preload="none" poster="/videos/flowheely/edges.webp" width="1280" height="628" data-figure-img>
+<figure class="mx-auto my-6 w-full max-w-full sm:w-4/5">
+  <video
+      poster="/videos/flowheely/edges.webp"
+    data-autoplay
+    muted
+    loop
+    playsinline
+    preload="none"
+    width="1280"
+    height="628"
+    data-figure-img
+  >
     <source src="/videos/flowheely/edges.webm" type='video/webm; codecs="vp9"' />
   </video>
-  <figcaption>Step detection</figcaption>
+  <figcaption>
+    Step detection from depth
+  </figcaption>
 </figure>
 
-## Subscale
+### Hardware upgrades
 
-<figure class="my-6 w-full">
-  <Image src={miniwheelyImg} alt="Subscale platforms" class="w-full" data-figure-img />
-  <figcaption>Subscale platforms</figcaption>
+Smoother wheels and a new seat. Next: a stiffer seat actuator and onboard controls.
+
+<figure class="mx-auto my-6 w-full max-w-full sm:w-3/5">
+  <Image
+    src={chairImg}
+    alt="Upgraded wheelchair seat"
+    class="w-full"
+    loading="lazy"
+    decoding="async"
+    data-figure-img
+  />
+  <figcaption>
+    Upgraded seat and wheels
+  </figcaption>
 </figure>
 
-<div class="my-6 grid items-start gap-4 grid-cols-2 sm:grid-cols-3">
-
-<figure class="m-0">
-  <video data-autoplay muted loop playsinline preload="none" poster="/videos/flowheely/miniwheely.webp" width="360" height="640" data-figure-img>
-    <source src="/videos/flowheely/miniwheely.webm" type='video/webm; codecs="vp9"' />
-  </video>
-  <figcaption>Yaw control</figcaption>
-</figure>
-
-<figure class="m-0">
-  <video data-autoplay muted loop playsinline preload="none" poster="/videos/flowheely/test_drive.webp" width="480" height="854" data-figure-img>
-    <source src="/videos/flowheely/test_drive.webm" type='video/webm; codecs="vp9"' />
-  </video>
-  <figcaption>Test drive</figcaption>
-</figure>
-
-<figure class="m-0">
-  <video data-autoplay muted loop playsinline preload="none" poster="/videos/flowheely/webapp_sim.webp" width="480" height="854" data-figure-img>
-    <source src="/videos/flowheely/webapp_sim.webm" type='video/webm; codecs="vp9"' />
-  </video>
-  <figcaption>Simulation</figcaption>
-</figure>
-
+<div class="mx-auto my-6 flex w-full max-w-full flex-wrap justify-center gap-4 sm:w-4/5">
+  <figure class="w-[calc(50%-0.5rem)]">
+    <video
+      poster="/videos/flowheely/bob_rider.webp"
+      data-autoplay
+      muted
+      loop
+      playsinline
+      preload="none"
+      width="854"
+      height="480"
+      data-figure-img
+    >
+      <source src="/videos/flowheely/bob_rider.webm" type='video/webm; codecs="vp9"' />
+    </video>
+    <figcaption>
+      Bob can finally get around on his own
+    </figcaption>
+  </figure>
+  <figure class="w-[calc(50%-0.5rem)]">
+    <video
+      poster="/videos/flowheely/bob_crawler.webp"
+      data-autoplay
+      muted
+      loop
+      playsinline
+      preload="none"
+      width="854"
+      height="480"
+      data-figure-img
+    >
+      <source src="/videos/flowheely/bob_crawler.webm" type='video/webm; codecs="vp9"' />
+    </video>
+    <figcaption>
+      Rock crawling
+    </figcaption>
+  </figure>
 </div>
+
