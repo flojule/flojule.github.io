@@ -161,7 +161,7 @@ const imageUrl = new URL(image, Astro.url).href;
         decoding="async"
         class="absolute inset-0 h-full w-full object-cover object-top opacity-80"
       />
-      <p class="absolute bottom-2 right-3 z-10 text-[11px] text-base-content/80">
+      <p class="absolute bottom-2 right-3 z-10 rounded bg-base-100/80 px-1 text-[11px] text-base-content/80">
         © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
       </p>
     </footer>
