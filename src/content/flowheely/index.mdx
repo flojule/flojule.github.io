@@ -1,32 +1,23 @@
 ---
 title: "Stair-climbing wheelchair"
-description: "4WD articulated chassis, self-leveling seat, and driver assist for safe stair climbing."
+description: "Articulated 4WD chassis, self-leveling seat, and driver assist."
 image: "./bob_stairs.webp"
 imagePosition: "center 15%"
 startDate: "2026-04-01"
 skills: ["ROS 2", "Mechanical Design", "Computer Vision"]
 team: 1
-# sourceLink: "https://github.com/flojule/flowheely"
 video: "/videos/flowheely/bob_rider_4x_labeled.webm"
 cardVideo: "/videos/flowheely/bob_rider_4x_labeled_card.webm"
 ---
 
 import { Image } from "astro:assets";
 import miniwheelyImg from "./miniwheely.webp";
-import mainImg from "./flowheely_main.webp";
-import integrationImg from "./flowheely_integration.webp";
 import flowheelyPhotoImg from "./flowheely.webp";
 import climbImg from "./climb.webp";
 import descentImg from "./descent.webp";
 import gamepadImg from "./gamepad.webp";
 import chairImg from "./chair.webp";
 import bobStairsImg from "./bob_stairs.webp";
-import architectureLight from "./diagrams/architecture-light.svg";
-import architectureDark from "./diagrams/architecture-dark.svg";
-import powerLight from "./diagrams/power-light.svg";
-import powerDark from "./diagrams/power-dark.svg";
-import adasLight from "./diagrams/adas-light.svg";
-import adasDark from "./diagrams/adas-dark.svg";
 
 ## Overview
 
@@ -47,18 +38,14 @@ import adasDark from "./diagrams/adas-dark.svg";
 
   <div class="min-w-0 flex-1">
 
-I developed a driver-assisted stair-climbing platform (for wheelchairs and other applications) built around a 4WD articulated chassis with a passive yaw joint. The vehicle is capable of slipless maneuvering down to a 1 m turn radius. Tighter turns are possible with a skid-steer mode (unified under a single control interface). The seat is mounted on a self-leveling mechanism that keeps the seat horizontal while climbing or descending stairs. A driver-assist system allows for easy stair operation (keeping the vehicle square with the steps) and avoids collisions with obstacles.
-
-I built this entire project from scratch. This includes mechanical design, fabrication, integration, ROS 2 software architecture, control systems, and computer vision.
-
-Off-the-shelf components include: onboard computer, motors and motor controllers, camera, IMU, encoders, and electrical components.
+A stair-climbing platform for wheelchairs and other applications, on a 4WD articulated chassis with a self-leveling seat and driver assist. Designed and built from scratch: mechanics, ROS 2 software, controls, and computer vision.
 
   </div>
 </div>
 
 ## Subscale platform
 
-I built a subscale (1/4-scale) platform to validate the kinematics and the articulated-chassis concept.
+A 1/4-scale platform to validate the articulated-chassis concept.
 
 <div class="my-6 flex max-w-full items-start gap-4">
   <figure class="m-0 min-w-0 basis-0 grow-[64]">
@@ -76,6 +63,7 @@ I built a subscale (1/4-scale) platform to validate the kinematics and the artic
   </figure>
   <figure class="m-0 min-w-0 basis-0 grow-[27]">
     <video
+      poster="/videos/flowheely/miniwheely.webp"
       data-autoplay
       muted
       loop
@@ -95,99 +83,12 @@ I built a subscale (1/4-scale) platform to validate the kinematics and the artic
 
 ## Full-scale platform
 
-### Architecture
-
-<figure class="mx-auto my-6 w-fit max-w-full">
-  <a
-    href={architectureLight.src}
-    data-photo-lightbox="diagram-architecture"
-    data-photo-lightbox-natural
-    data-theme-media="light"
-    aria-label="Physical architecture of the Flowheely stair-climbing platform"
-    class="block cursor-zoom-in"
-  >
-    <Image
-      src={architectureLight}
-      alt="Physical architecture of the Flowheely stair-climbing platform"
-      class="max-w-full"
-      loading="lazy"
-      decoding="async"
-      data-figure-img
-    />
-  </a>
-  <a
-    href={architectureDark.src}
-    data-photo-lightbox="diagram-architecture"
-    data-photo-lightbox-natural
-    data-theme-media="dark"
-    aria-label="Physical architecture of the Flowheely stair-climbing platform"
-    class="block cursor-zoom-in"
-  >
-    <Image
-      src={architectureDark}
-      alt="Physical architecture of the Flowheely stair-climbing platform"
-      class="max-w-full"
-      loading="lazy"
-      decoding="async"
-      data-figure-img
-    />
-  </a>
-  <figcaption>
-    Physical architecture overview
-  </figcaption>
-</figure>
-
-<figure class="mx-auto my-6 w-fit max-w-full">
-  <a
-    href={powerLight.src}
-    data-photo-lightbox="diagram-power"
-    data-photo-lightbox-natural
-    data-theme-media="light"
-    aria-label="Power architecture of the Flowheely stair-climbing platform"
-    class="block cursor-zoom-in"
-  >
-    <Image
-      src={powerLight}
-      alt="Power architecture of the Flowheely stair-climbing platform"
-      class="max-w-full"
-      loading="lazy"
-      decoding="async"
-      data-figure-img
-    />
-  </a>
-  <a
-    href={powerDark.src}
-    data-photo-lightbox="diagram-power"
-    data-photo-lightbox-natural
-    data-theme-media="dark"
-    aria-label="Power architecture of the Flowheely stair-climbing platform"
-    class="block cursor-zoom-in"
-  >
-    <Image
-      src={powerDark}
-      alt="Power architecture of the Flowheely stair-climbing platform"
-      class="max-w-full"
-      loading="lazy"
-      decoding="async"
-      data-figure-img
-    />
-  </a>
-  <figcaption>
-    Power system architecture
-  </figcaption>
-</figure>
-
-### Mechanical, electrical, and software integration
-- kinematics and control systems
-- simulation in Gazebo to support development and testing
-- user interface
-- stair climbing capabilities
-
-Demonstration of the full-scale platform's ability to climb stairs and maneuver.
+Stair climbing and maneuvering, tested on hardware and in simulation.
 
 <div class="mx-auto my-6 flex w-full max-w-full flex-wrap justify-center gap-4 sm:w-4/5">
   <figure class="w-[calc(50%-0.5rem)]">
     <video
+      poster="/videos/flowheely/test_drive.webp"
       data-autoplay
       muted
       loop
@@ -205,6 +106,7 @@ Demonstration of the full-scale platform's ability to climb stairs and maneuver.
   </figure>
   <figure class="w-[calc(50%-0.5rem)]">
     <video
+      poster="/videos/flowheely/webapp_sim.webp"
       data-autoplay
       muted
       loop
@@ -217,7 +119,7 @@ Demonstration of the full-scale platform's ability to climb stairs and maneuver.
       <source src="/videos/flowheely/webapp_sim.webm" type='video/webm; codecs="vp9"' />
     </video>
     <figcaption>
-      Gazebo simulation and webapp control
+      Simulation and webapp control
     </figcaption>
   </figure>
 </div>
@@ -225,6 +127,7 @@ Demonstration of the full-scale platform's ability to climb stairs and maneuver.
 <div class="mx-auto my-6 flex w-full max-w-full flex-wrap justify-center gap-4 sm:w-4/5">
   <figure class="w-[calc(50%-0.5rem)]">
     <video
+      poster="/videos/flowheely/loop.webp"
       data-autoplay
       muted
       loop
@@ -242,6 +145,7 @@ Demonstration of the full-scale platform's ability to climb stairs and maneuver.
   </figure>
   <figure class="w-[calc(50%-0.5rem)]">
     <video
+      poster="/videos/flowheely/stairs.webp"
       data-autoplay
       muted
       loop
@@ -260,14 +164,12 @@ Demonstration of the full-scale platform's ability to climb stairs and maneuver.
 </div>
 
 ### Wheelchair integration
-- wheelchair mechanism design and optimization
-- chair auto-leveling
-
-Demonstration of the wheelchair integration with the platform. The wheelchair is mounted on a self-leveling mechanism that keeps the seat horizontal while climbing or descending stairs.
+The seat self-levels to stay horizontal on stairs.
 
 <div class="mx-auto my-6 flex w-full max-w-full items-start justify-center gap-4 sm:w-4/5">
   <figure class="m-0 min-w-0 basis-0 grow-[3]">
     <video
+      poster="/videos/flowheely/wheelchair.webp"
       data-autoplay
       muted
       loop
@@ -329,6 +231,7 @@ Demonstration of the wheelchair integration with the platform. The wheelchair is
 
 <figure class="mx-auto my-6 w-full max-w-full sm:w-4/5">
   <video
+      poster="/videos/flowheely/upndown.webp"
     data-autoplay
     muted
     loop
@@ -347,47 +250,7 @@ Demonstration of the wheelchair integration with the platform. The wheelchair is
 
 ### Advanced Driver-Assistance System (ADAS)
 
-The platform can detect stairs, assist with stair climbing and descending (the vehicle remains square with the steps), and avoid collisions with obstacles. It uses a combination of classical computer vision and machine learning for perception. Two cameras are used: a forward-facing (D435i) and a down-facing (D405) camera.
-
-<figure class="mx-auto my-6 w-fit max-w-full">
-  <a
-    href={adasLight.src}
-    data-photo-lightbox="diagram-adas"
-    data-photo-lightbox-natural
-    data-theme-media="light"
-    aria-label="Advanced driver-assistance system architecture for the Flowheely platform"
-    class="block cursor-zoom-in"
-  >
-    <Image
-      src={adasLight}
-      alt="Advanced driver-assistance system architecture for the Flowheely platform"
-      class="max-w-full"
-      loading="lazy"
-      decoding="async"
-      data-figure-img
-    />
-  </a>
-  <a
-    href={adasDark.src}
-    data-photo-lightbox="diagram-adas"
-    data-photo-lightbox-natural
-    data-theme-media="dark"
-    aria-label="Advanced driver-assistance system architecture for the Flowheely platform"
-    class="block cursor-zoom-in"
-  >
-    <Image
-      src={adasDark}
-      alt="Advanced driver-assistance system architecture for the Flowheely platform"
-      class="max-w-full"
-      loading="lazy"
-      decoding="async"
-      data-figure-img
-    />
-  </a>
-  <figcaption>
-    ADAS architecture and perception stack
-  </figcaption>
-</figure>
+Detects stairs, keeps the vehicle square with the steps, and avoids obstacles.
 
 <figure class="mx-auto my-6 w-full max-w-full sm:w-3/5">
   <Image
@@ -405,6 +268,7 @@ The platform can detect stairs, assist with stair climbing and descending (the v
 
 <figure class="mx-auto my-6 w-full max-w-full sm:w-4/5">
   <video
+      poster="/videos/flowheely/phone_console.webp"
     data-autoplay
     muted
     loop
@@ -417,12 +281,13 @@ The platform can detect stairs, assist with stair climbing and descending (the v
     <source src="/videos/flowheely/phone_console.webm" type='video/webm; codecs="vp9"' />
   </video>
   <figcaption>
-    Driver console with stair-assist on. Semantic segmentation of the environment (front camera only) and step detection on both cameras using depth.
+    Driver console with stair assist on
   </figcaption>
 </figure>
 
 <figure class="mx-auto my-6 w-full max-w-full sm:w-4/5">
   <video
+      poster="/videos/flowheely/edges.webp"
     data-autoplay
     muted
     loop
@@ -435,19 +300,13 @@ The platform can detect stairs, assist with stair climbing and descending (the v
     <source src="/videos/flowheely/edges.webm" type='video/webm; codecs="vp9"' />
   </video>
   <figcaption>
-    Step detection on the front and down cameras. I exploit depth voids near each edge to identify potential steps, and filter them based on their height (to remove blobs) and their consistency across the width of the frame. This proved more robust and simpler than the established methods found in the literature (classical or ML-based vision).
+    Step detection from depth
   </figcaption>
 </figure>
 
 ### Hardware upgrades
 
-I have made a number of hardware upgrades:
-- Wheels: the original wheels had uneven radial stiffness, which made for a bumpy ride and poor handling. The new wheels have proven to be a significant upgrade for higher speed driving and general smoothness.
-- Seat: the original seat was a quick proof of concept meant to be replaced, which has finally happened!
-
-Considerations for future upgrades:
-- Linear actuator: the current solution with the rotary actuator has poor rigidity (largely from the gear train). I will be testing a linear actuator to allow for higher overall chair stiffness and a self-locking mechanism, for safety and power efficiency.
-- Onboard controls: addition of a joystick and touch screen for full control and awareness by the user.
+Smoother wheels and a new seat. Next: a stiffer seat actuator and onboard controls.
 
 <figure class="mx-auto my-6 w-full max-w-full sm:w-3/5">
   <Image
@@ -466,6 +325,7 @@ Considerations for future upgrades:
 <div class="mx-auto my-6 flex w-full max-w-full flex-wrap justify-center gap-4 sm:w-4/5">
   <figure class="w-[calc(50%-0.5rem)]">
     <video
+      poster="/videos/flowheely/bob_rider.webp"
       data-autoplay
       muted
       loop
@@ -483,6 +343,7 @@ Considerations for future upgrades:
   </figure>
   <figure class="w-[calc(50%-0.5rem)]">
     <video
+      poster="/videos/flowheely/bob_crawler.webp"
       data-autoplay
       muted
       loop

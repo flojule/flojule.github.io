@@ -103,7 +103,7 @@ const ogImage =
       <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-3">{title}</h1>
       <p class="text-base sm:text-lg text-base-content/70 mb-3">{description}</p>
 
-      <div class="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-base-content/60 mb-2">
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-base-content/70 mb-2">
         <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
           <span class="font-semibold">{formatPeriod(startDate, endDate)}</span>
           {
@@ -287,7 +287,29 @@ const ogImage =
 
   /* Shared figure captions. */
   .prose-content figcaption {
-    @apply mt-1 text-center text-xs font-semibold tracking-wide text-base-content/60 sm:text-sm;
+    @apply mt-1 text-center text-xs font-semibold tracking-wide text-base-content/70 sm:text-sm;
+  }
+
+  .prose-content table {
+    width: 100%;
+    margin-bottom: 1rem;
+    font-size: 0.875rem;
+  }
+
+  .prose-content td {
+    border-top: 1px solid var(--color-base-300);
+    padding: 0.5rem 0.75rem 0.5rem 0;
+    vertical-align: top;
+  }
+
+  .prose-content td:first-child {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  /* Key-value tables are written with an empty Markdown header row. */
+  .prose-content thead:not(:has(th:not(:empty))) {
+    display: none;
   }
 
   .prose-content strong {

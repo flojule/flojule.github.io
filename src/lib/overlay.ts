@@ -1,18 +1,12 @@
 // Shared show/hide for the full-screen overlays (PDF viewer, photo lightbox).
-// They are `hidden` in the static HTML and become `flex` when open, and each
-// one locks page scrolling while it is up.
+// Both are modal <dialog> elements: the browser traps focus, closes on Escape and
+// restores focus. CSS locks page scrolling while one is open.
 
-export const isOverlayOpen = (el: Element | null): el is HTMLElement =>
-  el instanceof HTMLElement && !el.classList.contains("hidden");
+export const isOverlayOpen = (el: Element | null): el is HTMLDialogElement =>
+  el instanceof HTMLDialogElement && el.open;
 
-export const openOverlay = (el: HTMLElement) => {
-  el.classList.remove("hidden");
-  el.classList.add("flex");
-  document.body.classList.add("overflow-hidden");
+export const openOverlay = (el: HTMLDialogElement) => {
+  if (!el.open) el.showModal();
 };
 
-export const closeOverlay = (el: HTMLElement) => {
-  el.classList.add("hidden");
-  el.classList.remove("flex");
-  document.body.classList.remove("overflow-hidden");
-};
+export const closeOverlay = (el: HTMLDialogElement) => el.close();
