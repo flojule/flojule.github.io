@@ -15,7 +15,7 @@ Save your car's spot and get a notification before the street is swept.
 | | |
 |---|---|
 | Coverage | 37 Bay Area cities and counties, plus Chicago |
-| Map | Each curb colored by urgency; installable, works offline |
+| Map | Each curb colored by urgency; installable on a phone |
 | Reminders | Push notifications and calendar subscription |
 | Stack | FastAPI, MapLibre, plain JavaScript, Raspberry Pi |
 
