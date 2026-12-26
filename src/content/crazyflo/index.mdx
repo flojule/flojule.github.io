@@ -25,7 +25,7 @@ The package covers the full workflow:
 <div class="my-3 rounded-2xl border border-base-300 bg-base-200/50 p-2 sm:p-2.5">
   <div class="mx-auto flex max-w-lg flex-col gap-1">
     <div class="rounded-xl border border-base-300 bg-base-100 px-3 py-2">
-      <p class="text-lg font-bold leading-tight text-base-content"><span class="text-base-content/50 font-medium">1. Input: </span>Payload reference path</p>
+      <p class="text-lg font-bold leading-tight text-base-content"><span class="text-base-content/70 font-medium">1. Input: </span>Payload reference path</p>
       <p class="mt-1 text-sm leading-snug text-base-content/70">
         Ellipse, figure-8, straight line, random walk, or obstacle course.
       </p>
@@ -39,7 +39,7 @@ The package covers the full workflow:
     </div>
 
     <div class="rounded-xl border border-base-300 bg-base-100 px-3 py-2">
-      <p class="text-lg font-bold leading-tight text-base-content"><span class="text-base-content/50 font-medium">2. Planning: </span>CasADi OCP solve</p>
+      <p class="text-lg font-bold leading-tight text-base-content"><span class="text-base-content/70 font-medium">2. Planning: </span>CasADi OCP solve</p>
       <p class="mt-1 text-sm leading-snug text-base-content/70">
         Jointly optimizes all drone trajectories under dynamics, cable tension, and obstacle constraints.
       </p>
@@ -53,7 +53,7 @@ The package covers the full workflow:
     </div>
 
     <div class="rounded-xl border border-base-300 bg-base-100 px-3 py-2">
-      <p class="text-lg font-bold leading-tight text-base-content"><span class="text-base-content/50 font-medium">3. Conversion: </span>Polynomial trajectory export</p>
+      <p class="text-lg font-bold leading-tight text-base-content"><span class="text-base-content/70 font-medium">3. Conversion: </span>Polynomial trajectory export</p>
       <p class="mt-1 text-sm leading-snug text-base-content/70">
         Converts the solution into 7th-degree polynomial segments for Crazyflie firmware.
       </p>
@@ -67,7 +67,7 @@ The package covers the full workflow:
     </div>
 
     <div class="rounded-xl border border-base-300 bg-base-100 px-3 py-2">
-      <p class="text-lg font-bold leading-tight text-base-content"><span class="text-base-content/50 font-medium">4. Execution: </span>Crazyswarm2 deployment</p>
+      <p class="text-lg font-bold leading-tight text-base-content"><span class="text-base-content/70 font-medium">4. Execution: </span>Crazyswarm2 deployment</p>
       <p class="mt-1 text-sm leading-snug text-base-content/70">
         Uploads and executes the trajectories on real or simulated Crazyflie drones.
       </p>
@@ -81,7 +81,7 @@ The package covers the full workflow:
     </div>
 
     <div class="rounded-xl border border-base-300 bg-base-100 px-3 py-2">
-      <p class="text-lg font-bold leading-tight text-base-content"><span class="text-base-content/50 font-medium">5. Analysis: </span>Rosbag2 comparison</p>
+      <p class="text-lg font-bold leading-tight text-base-content"><span class="text-base-content/70 font-medium">5. Analysis: </span>Rosbag2 comparison</p>
       <p class="mt-1 text-sm leading-snug text-base-content/70">
         Compares planned and executed trajectories to evaluate tracking performance.
       </p>
@@ -140,7 +140,7 @@ All listed constraints are **hard constraints** and must always be satisfied. Th
     <div class="mb-0 flex min-h-[1.75rem] items-center justify-center text-center">
       <p class="font-semibold">Trajectory animation</p>
     </div>
-    <video
+    <video poster="/videos/crazyflo/animation.webp"
       data-autoplay
       muted
       loop
@@ -182,7 +182,7 @@ All listed constraints are **hard constraints** and must always be satisfied. Th
     <div class="mb-0 flex min-h-[1.75rem] items-center justify-center text-center">
       <p class="font-semibold">Transient trail</p>
     </div>
-    <video data-autoplay muted loop playsinline preload="none" width="1920" height="1080" data-figure-img aria-label="Transient path animation">
+    <video poster="/videos/crazyflo/crazyflo_path_transient.webp" data-autoplay muted loop playsinline preload="none" width="1920" height="1080" data-figure-img aria-label="Transient path animation">
       <source src="/videos/crazyflo/crazyflo_path_transient.webm" type='video/webm; codecs="vp9"' />
     </video>
   </figure>
@@ -191,7 +191,7 @@ All listed constraints are **hard constraints** and must always be satisfied. Th
     <div class="mb-0 flex min-h-[1.75rem] items-center justify-center text-center">
       <p class="font-semibold">Persistent trail</p>
     </div>
-    <video data-autoplay muted loop playsinline preload="none" width="1920" height="1080" data-figure-img aria-label="Persistent path animation">
+    <video poster="/videos/crazyflo/crazyflo_path_persistent.webp" data-autoplay muted loop playsinline preload="none" width="1920" height="1080" data-figure-img aria-label="Persistent path animation">
       <source src="/videos/crazyflo/crazyflo_path_persistent.webm" type='video/webm; codecs="vp9"' />
     </video>
   </figure>

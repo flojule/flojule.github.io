@@ -18,6 +18,7 @@ const EAGER_COUNT = 2;
 ---
 
 <section id="projects" class="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6">
+  <h2 class="sr-only">Projects</h2>
   {sortedProjects.map((project, index) => (
     <ProjectCard project={project} eager={index < EAGER_COUNT} />
   ))}
