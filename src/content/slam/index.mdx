@@ -14,9 +14,7 @@ cardVideo: "/videos/slam/real_slam_wide_10x_card.webm"
 import { Image } from "astro:assets";
 import realSlamImg from "./real_slam.webp";
 
-## Overview
-
-I built a full SLAM stack from the ground up for a TurtleBot3 differential-drive robot in ROS 2. The robot uses a LIDAR sensor to detect cylindrical landmarks and maintains a joint estimate of its own pose and all landmark positions.
+I built a full Simultaneous Localization and Mapping (SLAM) stack from the ground up for a TurtleBot3 differential-drive robot in ROS 2. The robot uses a Light Detection and Ranging (LiDAR) sensor to detect cylindrical landmarks and maintains a joint estimate of its own pose and all landmark positions with an Extended Kalman Filter (EKF).
 
 The stack was cross-compiled for the TurtleBot3's ARM processor (aarch64) and deployed live on the robot.
 
@@ -37,7 +35,7 @@ Wheel encoder readings are integrated via the differential-drive kinematic model
 
 ## EKF SLAM
 
-The Extended Kalman Filter tracks a joint state vector $\mathbf{x}$ containing both the robot pose and all landmark positions:
+The EKF tracks a joint state vector $\mathbf{x}$ containing both the robot pose and all landmark positions:
 
 $$
 \mathbf{x} = \begin{bmatrix} x & y & \theta & m_{x_1} & m_{y_1} & \cdots & m_{x_n} & m_{y_n} \end{bmatrix}^T
@@ -61,7 +59,7 @@ where $A$ is the Jacobian of the motion model with respect to the state.
 
 **Update — measurement model**
 
-The LIDAR produces a point cloud that is processed through a perception pipeline — clustering, circle regression, and classification — to detect cylindrical landmarks and publish their relative positions on the map. These detections are what feed the measurement model. The Kalman gain $K$ then weights how much to trust the sensor versus the prediction:
+The LiDAR produces a point cloud that is processed through a perception pipeline — clustering, circle regression, and classification — to detect cylindrical landmarks and publish their relative positions on the map. These detections are what feed the measurement model. The Kalman gain $K$ then weights how much to trust the sensor versus the prediction:
 
 $$
 K = \hat{\Sigma}_k H_k^T (H_k \hat{\Sigma}_k H_k^T + R)^{-1}

@@ -11,7 +11,8 @@ video: "/videos/omniplace/omniplace_16x_annotated.webm"
 cardVideo: "/videos/omniplace/omniplace_16x_annotated_card.webm"
 ---
 
-## Overview
+import { Image } from "astro:assets";
+import diagramImg from "./omniplace.webp";
 
 A Franka arm and an Intel RealSense camera identify shapes (squares, rectangles, cylinders) on a table and place each onto its matching cross-section target. An ArUco fiducial tag, mounted 0.3 m from the robot base, calibrates camera-to-robot frames. The system runs until no targets remain and is robust to objects or targets being moved mid-task.
 
@@ -19,7 +20,19 @@ Pick-and-place commands are issued through MoveIt 2 via a custom API. Team: Saif
 
 ## Block diagram
 
-![OmniPlace block diagram](./omniplace.webp)
+<figure class="mx-auto my-6 w-fit max-w-full">
+  <Image
+    src={diagramImg}
+    alt="OmniPlace block diagram"
+    class="max-w-full"
+    loading="lazy"
+    decoding="async"
+    data-figure-img
+  />
+  <figcaption>
+    User setup (left), subsystem block diagram (right)
+  </figcaption>
+</figure>
 
 ## Role
 

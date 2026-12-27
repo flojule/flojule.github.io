@@ -19,29 +19,21 @@ import gamepadImg from "./gamepad.webp";
 import chairImg from "./chair.webp";
 import bobStairsImg from "./bob_stairs.webp";
 
-## Overview
-
-<div class="my-6 flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-6">
-  <figure class="m-0 w-full shrink-0 sm:w-2/5">
-    <Image
-      src={bobStairsImg}
-      alt="Bob on the stair-climbing platform on a staircase"
-      class="w-full"
-      loading="lazy"
-      decoding="async"
-      data-figure-img
-    />
-    <figcaption>
-      Bob going down the stairs
-    </figcaption>
-  </figure>
-
-  <div class="min-w-0 flex-1">
-
 A stair-climbing platform for wheelchairs and other applications, on a 4WD articulated chassis with a self-leveling seat and driver assist. Designed and built from scratch: mechanics, ROS 2 software, controls, and computer vision.
 
-  </div>
-</div>
+<figure class="mx-auto my-6 w-full max-w-[26rem]">
+  <Image
+    src={bobStairsImg}
+    alt="Bob on the stair-climbing platform on a staircase"
+    class="w-full"
+    loading="lazy"
+    decoding="async"
+    data-figure-img
+  />
+  <figcaption>
+    Bob going down the stairs
+  </figcaption>
+</figure>
 
 ## Subscale platform
 
@@ -85,7 +77,7 @@ A 1/4-scale platform to validate the articulated-chassis concept.
 
 Stair climbing and maneuvering, tested on hardware and in simulation.
 
-<div class="mx-auto my-6 flex w-full max-w-full flex-wrap justify-center gap-4 sm:w-4/5">
+<div class="mx-auto my-6 flex w-full max-w-[40rem] flex-wrap justify-center gap-4">
   <figure class="w-[calc(50%-0.5rem)]">
     <video
       poster="/videos/flowheely/test_drive.webp"
@@ -308,7 +300,7 @@ Detects stairs, keeps the vehicle square with the steps, and avoids obstacles.
 
 Smoother wheels and a new seat. Next: a stiffer seat actuator and onboard controls.
 
-<figure class="mx-auto my-6 w-full max-w-full sm:w-3/5">
+<figure class="mx-auto my-6 w-full max-w-[26rem]">
   <Image
     src={chairImg}
     alt="Upgraded wheelchair seat"
