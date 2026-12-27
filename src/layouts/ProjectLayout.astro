@@ -17,6 +17,7 @@ interface Props {
   image: ImageMetadata | string;
   imagePosition?: string;
   imageFit?: "cover" | "contain";
+  imageCaption?: string;
   video?: string;
   skills: string[];
   demoLink?: string;
@@ -32,6 +33,7 @@ const {
   image,
   imagePosition,
   imageFit = "cover",
+  imageCaption,
   video,
   skills,
   demoLink,
@@ -72,7 +74,7 @@ const ogImage =
           </video>
         </figure>
       ) : image && (
-        <figure class="mb-6 rounded-2xl overflow-hidden" data-zoom={imageFit === "contain" ? "" : undefined}>
+        <figure class="mb-6 rounded-2xl overflow-hidden" data-zoom={imageFit === "contain" && typeof image !== "string" && image.width > 900 ? "" : undefined}>
           {typeof image === "string" ? (
             // Remote URLs skip the image pipeline, so they cannot be given a srcset.
             <img
@@ -86,8 +88,8 @@ const ogImage =
           ) : (
             <Image
               src={image}
-              alt={title}
-              class:list={["w-full aspect-video", imageFit === "contain" ? "object-contain bg-white" : "object-cover"]}
+              alt={imageCaption ?? title}
+              class:list={["w-full aspect-video rounded-2xl", imageFit === "contain" ? "object-contain bg-white" : "object-cover"]}
               style={imagePosition && `object-position: ${imagePosition}`}
               width={1200}
               widths={[640, 896, 1200]}
@@ -95,6 +97,9 @@ const ogImage =
               loading="eager"
               fetchpriority="high"
             />
+          )}
+          {imageCaption && (
+            <figcaption class="mt-1 text-center text-xs tracking-wide text-base-content/70 sm:text-sm">{imageCaption}</figcaption>
           )}
         </figure>
       )
@@ -349,7 +354,7 @@ const ogImage =
 
   /* MathML Core ignores columnalign and columnspacing; restore both. */
   .prose-content math mtd {
-    padding: 0.1em 0.3em;
+    padding: 0.1em 0.2em;
   }
 
   .prose-content math mtable[columnalign^="right left"] mtd:nth-child(odd) {
@@ -358,6 +363,11 @@ const ogImage =
 
   .prose-content math mtable[columnalign^="right left"] mtd:nth-child(even) {
     text-align: -webkit-left;
+  }
+
+  figure[data-zoom] a:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: -2px;
   }
 
   .prose-content strong {

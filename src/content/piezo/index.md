@@ -3,6 +3,7 @@ title: "Printed piezoelectric harvesters"
 description: "Built a custom 3D printer for aligned piezoelectric nanocomposites. ACS AMI, 2018."
 image: "./piezo.webp"
 imageFit: "contain"
+imageCaption: "Printing schematic (left), maximum power by nanowire alignment (right)"
 startDate: "2016-09-01"
 endDate: "2016-12-15"
 skills: ["Composites", "Piezoelectric", "3D Printing"]

@@ -3,6 +3,7 @@ title: "Self-healing thermosets"
 description: "Mechanical testing of self-mendable thermoset polymers. Polymer, 2017."
 image: "./self-healing.webp"
 imageFit: "contain"
+imageCaption: "Storage modulus and tan delta vs. temperature"
 startDate: "2016-01-01"
 endDate: "2016-05-01"
 skills: ["Composites", "Mechanical Testing"]
