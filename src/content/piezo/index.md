@@ -2,14 +2,14 @@
 title: "Printed piezoelectric harvesters"
 description: "Built a custom 3D printer for aligned piezoelectric nanocomposites. ACS AMI, 2018."
 image: "./piezo.webp"
+imageFit: "contain"
+imageCaption: "Printing schematic (left), maximum power by nanowire alignment (right)"
 startDate: "2016-09-01"
 endDate: "2016-12-15"
 skills: ["Composites", "Piezoelectric", "3D Printing"]
 demoLink: "https://pubs.acs.org/doi/abs/10.1021/acsami.8b13643"
 demoLabel: "Publication"
 ---
-
-## Overview
 
 Piezoelectric nanocomposites are good candidates for self-powered sensors and energy harvesters, but their performance is capped by random filler orientation. The work used direct-write Additive Manufacturing (AM) to print Barium Titanate ($\mathrm{BaTiO_3}$) nanowire / Polylactic Acid (PLA) composites with controlled nanowire alignment along three axes via shear-induced alignment during printing.
 

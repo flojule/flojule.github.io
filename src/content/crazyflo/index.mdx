@@ -16,9 +16,7 @@ import cfPhoto from './crazyflo.webp';
 import animationGif from './animation.gif';
 import cfPlot from './cf_plot.webp';
 
-## Overview
-
-Three Crazyflie 2.1 drones are each attached to the same payload by a cable and fly in coordinated formation. An OCP is solved offline using CasADi to find trajectories that simultaneously satisfy velocity, acceleration, jerk, cable tension, and obstacle constraints for all three drones. The solution is converted into 7th-degree polynomial segments compatible with the Crazyflie firmware, uploaded, and executed.
+Three Crazyflie 2.1 drones are each attached to the same payload by a cable and fly in coordinated formation. An Optimal Control Problem (OCP) is solved offline using CasADi to find trajectories that simultaneously satisfy velocity, acceleration, jerk, cable tension, and obstacle constraints for all three drones. The solution is converted into 7th-degree polynomial segments compatible with the Crazyflie firmware, uploaded, and executed.
 
 The package covers the full workflow:
 
@@ -136,10 +134,7 @@ The solver treats the three drones and shared payload as one coupled trajectory 
 All listed constraints are **hard constraints** and must always be satisfied. The waypoint-tracking and obstacle-avoidance terms are handled softly through the objective, which lets the solver trade tracking quality against feasibility when needed.
 
 <div class="my-6 grid gap-4 lg:grid-cols-2 lg:items-start">
-  <figure class="flex h-full flex-col rounded-2xl border border-base-300 bg-base-100 p-3">
-    <div class="mb-0 flex min-h-[1.75rem] items-center justify-center text-center">
-      <p class="font-semibold">Trajectory animation</p>
-    </div>
+  <figure class="mx-auto my-0 w-full max-w-[35rem]">
     <video poster="/videos/crazyflo/animation.webp"
       data-autoplay
       muted
@@ -162,38 +157,33 @@ All listed constraints are **hard constraints** and must always be satisfied. Th
         loading="lazy"
       />
     </video>
+    <figcaption>Planned trajectories</figcaption>
   </figure>
 
-  <figure class="flex h-full flex-col rounded-2xl border border-base-300 bg-base-100 p-3">
-    <div class="mb-0 flex min-h-[1.75rem] items-center justify-center text-center">
-      <p class="font-semibold">States</p>
-    </div>
+  <figure class="m-0">
     <Image
       src={cfPlot}
       alt="State and trajectory plot for the Crazyflie payload transport system"
       class="w-full"
       data-figure-img
     />
+    <figcaption>Drone states over time</figcaption>
   </figure>
 </div>
 
 <div class="my-6 grid gap-4 lg:grid-cols-2 lg:items-start">
-  <figure class="flex h-full flex-col rounded-2xl border border-base-300 bg-base-100 p-3">
-    <div class="mb-0 flex min-h-[1.75rem] items-center justify-center text-center">
-      <p class="font-semibold">Transient trail</p>
-    </div>
+  <figure class="m-0">
     <video poster="/videos/crazyflo/crazyflo_path_transient.webp" data-autoplay muted loop playsinline preload="none" width="1920" height="1080" data-figure-img aria-label="Transient path animation">
       <source src="/videos/crazyflo/crazyflo_path_transient.webm" type='video/webm; codecs="vp9"' />
     </video>
+    <figcaption>Transient path trail</figcaption>
   </figure>
 
-  <figure class="flex h-full flex-col rounded-2xl border border-base-300 bg-base-100 p-3">
-    <div class="mb-0 flex min-h-[1.75rem] items-center justify-center text-center">
-      <p class="font-semibold">Persistent trail</p>
-    </div>
+  <figure class="m-0">
     <video poster="/videos/crazyflo/crazyflo_path_persistent.webp" data-autoplay muted loop playsinline preload="none" width="1920" height="1080" data-figure-img aria-label="Persistent path animation">
       <source src="/videos/crazyflo/crazyflo_path_persistent.webm" type='video/webm; codecs="vp9"' />
     </video>
+    <figcaption>Persistent path trail</figcaption>
   </figure>
 </div>
 
@@ -211,7 +201,7 @@ All listed constraints are **hard constraints** and must always be satisfied. Th
 - **Localization** — accurate localization is the hardest scaling challenge. The current setup relies on a Lighthouse base station for precise positioning; operating without fixed infrastructure would require a robust onboard or distributed localization solution before this approach can transfer to real-world environments.
 - **Decentralized Control** — centralized OCP solvers can compute coordinated trajectories for multiple agents, but scalability and real-time performance are concerns. Future work should explore decentralized or hierarchical control architectures to enable real-time coordination.
 
-<figure class="mx-auto my-6 w-full max-w-full sm:w-4/5">
+<figure class="mx-auto my-6 w-full max-w-[35rem]">
   <Image
     src={cfPhoto}
     alt="Crazyflie drones carrying a payload"
@@ -220,4 +210,5 @@ All listed constraints are **hard constraints** and must always be satisfied. Th
     decoding="async"
     data-figure-img
   />
+  <figcaption>Three Crazyflies carrying the payload</figcaption>
 </figure>

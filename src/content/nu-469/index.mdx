@@ -2,6 +2,8 @@
 title: "Mobile robot algorithms"
 description: "UKF localization, A* planning with motion control, and a learned motion model."
 image: "./ukf.webp"
+imageFit: "contain"
+imageCaption: "UKF estimate vs. ground truth and dead reckoning"
 startDate: "2025-09-15"
 endDate: "2025-12-15"
 skills: ["Localization", "Path Planning", "Machine Learning"]
@@ -9,15 +11,10 @@ team: 1
 ---
 
 import { Image } from "astro:assets";
-import ukfImg from "./ukf.webp";
 import searchImg from "./search.webp";
 import lwlrImg from "./lwlr.webp";
 
-## Overview
-
 Three connected projects from an AI and ML for robotics course, each tackling one piece of the autonomy stack on a differential-drive robot. All are validated on the [University of Toronto Institute for Aerospace Studies Multi-Robot Cooperative Localization and Mapping (UTIAS MRCLAM)](http://asrl.utias.utoronto.ca/datasets/mrclam/) single-robot dataset.
-
----
 
 ## Unscented Kalman Filter (UKF) localization
 
@@ -29,22 +26,6 @@ The UKF fuses body twist commands (prediction) with range-and-bearing measuremen
 - **Correct**: visible landmark measurements pull the estimate toward ground truth, weighted by sensor noise.
 
 Dead reckoning diverges quickly from orientation drift; the UKF tracks ground truth across the run.
-
-<figure class="mx-auto my-6 w-fit max-w-full">
-  <Image
-    src={ukfImg}
-    alt="UKF localization result on the UTIAS MRCLAM dataset"
-    class="max-w-full"
-    loading="lazy"
-    decoding="async"
-    data-figure-img
-  />
-  <figcaption>
-    UKF estimate vs. ground truth and dead reckoning
-  </figcaption>
-</figure>
-
----
 
 ## A* path planning and motion control
 
@@ -66,11 +47,9 @@ A* search on a grid map plus a proportional motion controller that drives the ro
     data-figure-img
   />
   <figcaption>
-    Online A* trajectory through a landmark-based environment
+    Online A* trajectories among landmarks
   </figcaption>
 </figure>
-
----
 
 ## Learned motion model with Locally Weighted Linear Regression (LWLR)
 
@@ -87,7 +66,7 @@ This non-parametric approach captures systematic effects that the closed-form un
 
 Moderate success.
 
-<figure class="mx-auto my-6 w-fit max-w-full">
+<figure class="mx-auto my-6 w-fit max-w-[36rem]">
   <Image
     src={lwlrImg}
     alt="LWLR learned motion model result"

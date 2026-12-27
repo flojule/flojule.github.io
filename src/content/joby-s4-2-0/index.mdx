@@ -7,13 +7,14 @@ endDate: "2021-12-31"
 skills: ["Composites", "Mechanical Systems", "Integration"]
 ---
 
-import YouTube from '../../components/YouTube.astro';
+import { Image } from "astro:assets";
+import aircraftImg from "./2.0.webp";
 
-## Overview
+import YouTube from '../../components/YouTube.astro';
 
 Team of ~100–300.
 
-**Goal:** demonstrate system-level architecture for certification.
+**Goal:** demonstrate the system-level architecture of an electric Vertical Take-Off and Landing (eVTOL) aircraft for certification.
 
 I was responsible for the tail and wing-tip nacelles across the full development cycle:
 
@@ -24,6 +25,18 @@ I was responsible for the tail and wing-tip nacelles across the full development
 - **Integration** — aircraft-level integration
 - **Flight test** — flight test support campaign
 
-![Joby S4-2.0](./2.0.webp)
+<figure class="mx-auto my-6 w-fit max-w-full">
+  <Image
+    src={aircraftImg}
+    alt="Joby S4-2.0"
+    class="max-w-full"
+    loading="lazy"
+    decoding="async"
+    data-figure-img
+  />
+  <figcaption>
+    S4-2.0 pre-production aircraft
+  </figcaption>
+</figure>
 
 <YouTube url="https://youtu.be/OAKCbpwmrgI?si=G8wT3AkFv3n3pZG4" />

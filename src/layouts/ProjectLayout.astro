@@ -16,6 +16,8 @@ interface Props {
   endDate?: Date;
   image: ImageMetadata | string;
   imagePosition?: string;
+  imageFit?: "cover" | "contain";
+  imageCaption?: string;
   video?: string;
   skills: string[];
   demoLink?: string;
@@ -30,6 +32,8 @@ const {
   endDate,
   image,
   imagePosition,
+  imageFit = "cover",
+  imageCaption,
   video,
   skills,
   demoLink,
@@ -70,7 +74,7 @@ const ogImage =
           </video>
         </figure>
       ) : image && (
-        <figure class="mb-6 rounded-2xl overflow-hidden">
+        <figure class="mb-6 rounded-2xl overflow-hidden" data-zoom={imageFit === "contain" && typeof image !== "string" && image.width > 900 ? "" : undefined}>
           {typeof image === "string" ? (
             // Remote URLs skip the image pipeline, so they cannot be given a srcset.
             <img
@@ -84,8 +88,8 @@ const ogImage =
           ) : (
             <Image
               src={image}
-              alt={title}
-              class="w-full aspect-video object-cover"
+              alt={imageCaption ?? title}
+              class:list={["w-full aspect-video rounded-2xl", imageFit === "contain" ? "object-contain bg-white" : "object-cover"]}
               style={imagePosition && `object-position: ${imagePosition}`}
               width={1200}
               widths={[640, 896, 1200]}
@@ -93,6 +97,9 @@ const ogImage =
               loading="eager"
               fetchpriority="high"
             />
+          )}
+          {imageCaption && (
+            <figcaption class="mt-1 text-center text-xs tracking-wide text-base-content/70 sm:text-sm">{imageCaption}</figcaption>
           )}
         </figure>
       )
@@ -109,7 +116,7 @@ const ogImage =
           {
             !endDate && (
               <>
-                <span class="text-base-content/30">|</span>
+                <span class="hidden text-base-content/30 sm:inline">|</span>
                 <span class="badge badge-success badge-sm">Ongoing</span>
               </>
             )
@@ -117,7 +124,7 @@ const ogImage =
           {
             sourceLink && (
               <>
-                <span class="text-base-content/30">|</span>
+                <span class="hidden text-base-content/30 sm:inline">|</span>
                 <a
                   href={sourceLink}
                   target="_blank"
@@ -134,7 +141,7 @@ const ogImage =
           {
             demoLink && (
               <>
-                <span class="text-base-content/30">|</span>
+                <span class="hidden text-base-content/30 sm:inline">|</span>
                 <a
                   href={demoLink}
                   target="_blank"
@@ -152,10 +159,12 @@ const ogImage =
         {
           hasSkills && (
             <>
-              <span class="text-base-content/30">|</span>
-              {skills.map((skill) => (
-                <SkillBadge skill={skill} />
-              ))}
+              <span class="hidden text-base-content/30 sm:inline">|</span>
+              <div class="flex w-full flex-wrap gap-x-3 gap-y-2 sm:contents">
+                {skills.map((skill) => (
+                  <SkillBadge skill={skill} />
+                ))}
+              </div>
             </>
           )
         }
@@ -173,6 +182,23 @@ const ogImage =
     </article>
   </section>
 </Layout>
+
+<script>
+  // Opens every unlinked article image in the photo viewer.
+  document.addEventListener("astro:page-load", () => {
+    const images = document.querySelectorAll<HTMLImageElement>(".prose-content img, figure[data-zoom] img");
+    for (const image of images) {
+      if (image.closest("a, video")) continue;
+      const link = document.createElement("a");
+      link.href = image.src;
+      link.dataset.photoLightbox = "project";
+      link.setAttribute("aria-label", image.alt || "Enlarge image");
+      link.className = "block cursor-zoom-in";
+      image.replaceWith(link);
+      link.append(image);
+    }
+  });
+</script>
 
 <style is:global>
   @reference "../styles/global.css";
@@ -287,7 +313,7 @@ const ogImage =
 
   /* Shared figure captions. */
   .prose-content figcaption {
-    @apply mt-1 text-center text-xs font-semibold tracking-wide text-base-content/70 sm:text-sm;
+    @apply mt-1 text-center text-xs tracking-wide text-base-content/70 sm:text-sm;
   }
 
   .prose-content table {
@@ -310,6 +336,38 @@ const ogImage =
   /* Key-value tables are written with an empty Markdown header row. */
   .prose-content thead:not(:has(th:not(:empty))) {
     display: none;
+  }
+
+  .prose-content th {
+    text-align: left;
+  }
+
+  @media (max-width: 39.999rem) {
+    .prose-content h2 {
+      font-size: 1.375rem;
+    }
+
+    .prose-content h3 {
+      font-size: 1.125rem;
+    }
+  }
+
+  /* MathML Core ignores columnalign and columnspacing; restore both. */
+  .prose-content math mtd {
+    padding: 0.1em 0.2em;
+  }
+
+  .prose-content math mtable[columnalign^="right left"] mtd:nth-child(odd) {
+    text-align: -webkit-right;
+  }
+
+  .prose-content math mtable[columnalign^="right left"] mtd:nth-child(even) {
+    text-align: -webkit-left;
+  }
+
+  figure[data-zoom] a:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: -2px;
   }
 
   .prose-content strong {

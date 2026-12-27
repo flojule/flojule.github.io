@@ -7,9 +7,10 @@ endDate: "2017-12-31"
 skills: ["Composites Manufacturing", "Mechanical Testing"]
 ---
 
-## Overview
+import { Image } from "astro:assets";
+import flightImg from "./1.0.webp";
 
-Team of ~50–100. Goal: demonstrate a full-scale eVTOL aircraft.
+Team of ~50–100. Goal: demonstrate a full-scale electric Vertical Take-Off and Landing (eVTOL) aircraft.
 
 I contributed to:
 
@@ -17,4 +18,16 @@ I contributed to:
 - Mechanical testing of structural assemblies (static testing of landing gear, wing assembly).
 - Integration of systems and wiring into the airframe.
 
-![Joby S4-1.0](./1.0.webp)
+<figure class="mx-auto my-6 w-fit max-w-full">
+  <Image
+    src={flightImg}
+    alt="Joby S4-1.0"
+    class="max-w-full"
+    loading="lazy"
+    decoding="async"
+    data-figure-img
+  />
+  <figcaption>
+    S4-1.0 in flight
+  </figcaption>
+</figure>

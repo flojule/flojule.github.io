@@ -2,14 +2,14 @@
 title: "Self-healing thermosets"
 description: "Mechanical testing of self-mendable thermoset polymers. Polymer, 2017."
 image: "./self-healing.webp"
+imageFit: "contain"
+imageCaption: "Storage modulus and tan delta vs. temperature"
 startDate: "2016-01-01"
 endDate: "2016-05-01"
 skills: ["Composites", "Mechanical Testing"]
 demoLink: "https://www.sciencedirect.com/science/article/abs/pii/S0032386117302550"
 demoLabel: "Publication"
 ---
-
-## Overview
 
 A new class of intrinsically self-mendable thermoset polymers built on an isocyanurate-oxazolidone (ISOX) network — the first demonstration of an isocyanurate ring as a repairing moiety. Mechanical stress at a crack drives cycloreversion of the rings, generating reactive free isocyanates at the fracture surface; thermal annealing re-trimerizes them, recovering fracture toughness.
 

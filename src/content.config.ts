@@ -10,6 +10,9 @@ const projects = defineCollection({
     description: z.string(),
     image: image(),
     imagePosition: z.string().optional(),
+    // "contain" shows a whole chart as the page top image.
+    imageFit: z.enum(["cover", "contain"]).optional(),
+    imageCaption: z.string().optional(),
     startDate: z.coerce.date(),
     endDate: z.coerce.date().optional(),
     skills: z.array(z.string()),
