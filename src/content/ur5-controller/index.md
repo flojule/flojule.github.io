@@ -9,8 +9,6 @@ sourceLink: "https://github.com/flojule/UR5"
 draft: true
 ---
 
-## Overview
-
 This project compares two feedback control strategies for trajectory tracking on a UR5 arm simulated in CoppeliaSim. Both controllers follow the same screw quintic trajectory (1 s duration) from a fixed start to a fixed end pose, allowing a direct comparison of tracking accuracy and transient behavior.
 
 ## Controllers
