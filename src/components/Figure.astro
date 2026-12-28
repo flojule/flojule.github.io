@@ -1,0 +1,20 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  caption: string;
+  class?: string;
+  /** Stretch the image to the figure width instead of capping it at its own. */
+  fill?: boolean;
+}
+
+const { src, alt, caption, class: className = "mx-auto my-6 w-fit max-w-full", fill = false } = Astro.props;
+---
+
+<figure class={className}>
+  <Image src={src} alt={alt} class={fill ? "w-full" : "max-w-full"} loading="lazy" decoding="async" data-figure-img />
+  <figcaption>{caption}</figcaption>
+</figure>

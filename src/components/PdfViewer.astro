@@ -1,0 +1,57 @@
+---
+// Full-screen PDF viewer, opened by any `[data-pdf-overlay-open]` button or link
+// (URL from `data-pdf-src`).
+---
+
+<dialog class="overlay-dialog bg-black/70" data-pdf-overlay aria-label="PDF viewer">
+  <button type="button" class="absolute inset-0 h-full w-full cursor-default" tabindex="-1" aria-hidden="true" data-pdf-overlay-close></button>
+  <div class="pdf-overlay-frame relative z-10 flex flex-col gap-2">
+    <button type="button" class="btn btn-sm self-end" autofocus data-pdf-overlay-close>Close</button>
+    <div class="surface-card relative min-h-0 w-full flex-1 border border-base-300 bg-base-100 shadow-2xl">
+      <object type="application/pdf" class="h-full w-full" data-pdf-overlay-object>
+        <div class="flex h-full flex-col items-center justify-center gap-3 px-6 text-center text-sm text-base-content/70">
+          <p>Inline preview is not available in this browser.</p>
+          <a target="_blank" rel="noopener noreferrer" class="link link-primary" data-pdf-overlay-fallback-link>
+            Open PDF in a new tab
+          </a>
+        </div>
+      </object>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  // Chromium honours these; Firefox and Safari draw their own toolbar. `pagemode=none`
+  // keeps Firefox from opening the outline sidebar.
+  const VIEWER_PARAMS = "toolbar=0&navpanes=0&pagemode=none&view=FitH";
+
+  const overlay = document.querySelector<HTMLDialogElement>("[data-pdf-overlay]")!;
+  const object = overlay.querySelector<HTMLObjectElement>("[data-pdf-overlay-object]")!;
+  const fallback = overlay.querySelector<HTMLAnchorElement>("[data-pdf-overlay-fallback-link]")!;
+
+  document.querySelectorAll<HTMLElement>("[data-pdf-overlay-open]").forEach((trigger) =>
+    trigger.addEventListener("click", (event) => {
+      // Modifier-clicks keep the browser's open-in-new-tab behaviour.
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const src = trigger.dataset.pdfSrc!;
+      object.data = `${src}#${VIEWER_PARAMS}`;
+      fallback.href = src;
+      overlay.showModal();
+    }),
+  );
+  overlay.querySelectorAll("[data-pdf-overlay-close]").forEach((button) =>
+    button.addEventListener("click", () => overlay.close()),
+  );
+</script>
+
+<style is:global>
+  .pdf-overlay-frame {
+    /* Between letter (8.5:11) and square, so it can be closed on narrow screens. */
+    --pdf-overlay-max-h: min(92vh, calc(100vh - 3rem));
+    --pdf-overlay-max-w: min(calc(100vw - 2rem), var(--pdf-overlay-max-h));
+
+    width: min(100%, var(--pdf-overlay-max-w));
+    height: min(var(--pdf-overlay-max-h), calc(var(--pdf-overlay-max-w) * 1.2941176));
+  }
+</style>

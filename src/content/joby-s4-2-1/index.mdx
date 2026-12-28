@@ -8,7 +8,7 @@ skills: ["Composites", "Mechanical Systems", "Certification"]
 ---
 
 import YouTube from '../../components/YouTube.astro';
-import { Image } from "astro:assets";
+import Figure from "../../components/Figure.astro";
 import tailImg from "./tail.webp";
 import pylonImg from "./pylon.webp";
 import linkageImg from "./linkage.webp";
@@ -28,19 +28,7 @@ Clean-sheet design to meet Federal Aviation Administration (FAA) requirements:
 - Delivered production drawings
 - Passed structural testing for FAA certification credit
 
-<figure class="mx-auto my-6 w-fit max-w-[31rem]">
-  <Image
-    src={tailImg}
-    alt="Tail structure"
-    class="max-w-full"
-    loading="lazy"
-    decoding="async"
-    data-figure-img
-  />
-  <figcaption>
-    First conforming tail (top), structural test for FAA credit (bottom)
-  </figcaption>
-</figure>
+<Figure src={tailImg} alt="Tail structure" caption="First conforming tail (top), structural test for FAA credit (bottom)" class="mx-auto my-6 w-fit max-w-[31rem]" />
 
 ## Effectors
 
@@ -49,32 +37,8 @@ Clean-sheet design to meet Federal Aviation Administration (FAA) requirements:
 - Control surfaces
 - Propellers
 
-<figure class="mx-auto my-6 w-fit max-w-[44rem]">
-  <Image
-    src={pylonImg}
-    alt="Nacelle pylon"
-    class="max-w-full"
-    loading="lazy"
-    decoding="async"
-    data-figure-img
-  />
-  <figcaption>
-    Wing-tip pylon and actuator in endurance test
-  </figcaption>
-</figure>
+<Figure src={pylonImg} alt="Nacelle pylon" caption="Wing-tip pylon and actuator in endurance test" class="mx-auto my-6 w-fit max-w-[44rem]" />
 
-<figure class="mx-auto my-6 w-fit max-w-[29rem]">
-  <Image
-    src={linkageImg}
-    alt="Tilt linkage"
-    class="max-w-full"
-    loading="lazy"
-    decoding="async"
-    data-figure-img
-  />
-  <figcaption>
-    Inboard tilt linkage on the aircraft
-  </figcaption>
-</figure>
+<Figure src={linkageImg} alt="Tilt linkage" caption="Inboard tilt linkage on the aircraft" class="mx-auto my-6 w-fit max-w-[29rem]" />
 
 <YouTube url="https://youtu.be/eogSxX_yXcU?si=lMBKgpAfpNbGTlt4" />

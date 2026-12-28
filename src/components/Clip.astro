@@ -1,0 +1,33 @@
+---
+import { VIDEO_MIME_TYPE } from "../lib/video";
+
+interface Props {
+  /** Path under public/videos without extension; needs <name>.webm and <name>.webp. */
+  name: string;
+  width: number;
+  height: number;
+  caption: string;
+  label?: string;
+  class?: string;
+}
+
+const { name, width, height, caption, label, class: className = "m-0" } = Astro.props;
+---
+
+<figure class={className}>
+  <video
+    data-autoplay
+    muted
+    loop
+    playsinline
+    preload="none"
+    poster={`/videos/${name}.webp`}
+    width={width}
+    height={height}
+    aria-label={label}
+    data-figure-img
+  >
+    <source src={`/videos/${name}.webm`} type={VIDEO_MIME_TYPE} />
+  </video>
+  <figcaption>{caption}</figcaption>
+</figure>

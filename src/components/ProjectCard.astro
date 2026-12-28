@@ -1,4 +1,6 @@
 ---
+import fs from "node:fs";
+import path from "node:path";
 import { Image, getImage } from "astro:assets";
 import GithubIcon from "./icons/GithubIcon.astro";
 import { ExternalLink } from "@lucide/astro";
@@ -13,8 +15,11 @@ interface Props {
 }
 
 const { project, eager = false } = Astro.props;
-// Prefer the card-sized encode; fall back to the full one when a project has none.
-const cardVideo = project.data.cardVideo ?? project.data.video;
+// Every video has a card-sized encode beside it: <name>_card.webm.
+const cardVideo = project.data.video?.replace(/\.webm$/, "_card.webm");
+if (cardVideo && !fs.existsSync(path.join(process.cwd(), "public", cardVideo))) {
+  throw new Error(`Missing card video public${cardVideo}`);
+}
 // Cards list the first few skills; the project page shows them all.
 const MAX_CARD_SKILLS = 3;
 const cardSkills = project.data.skills.slice(0, MAX_CARD_SKILLS);

@@ -1,6 +1,9 @@
-@import "tailwindcss";
+/* Scan only site sources, so words in docs and tools do not emit CSS. */
+@import "tailwindcss" source(none);
+@source "../**/*.{astro,mdx,md,ts}";
 @plugin "daisyui" {
   themes: light --default, dark --prefersdark;
+  include: properties, button, badge, divider, link, rootcolor, rootscrollgutter, scrollbar;
 };
 
 /* Burgundy brand ramp, tuned per scheme.
@@ -8,8 +11,7 @@
    Dark: the same hue lifted to a rose — the light values only reach 1.2-2.3:1
    on daisyUI's dark base and are effectively invisible (skill badges most of
    all, since badge-soft paints the accent as *text*). */
-:root,
-[data-theme] {
+:root {
   --color-primary: #7b1e3a;
   --color-primary-content: #fff7f8;
   --color-secondary: #9a3552;
@@ -22,9 +24,9 @@
 }
 
 /* Same hue (~13deg), lifted in lightness: 5.6:1 / 6.9:1 / 6.9:1 on base-100.
-   `:not([data-theme="light"])` matches the specificity of daisyUI's dark rule. */
+   `:not([data-theme])` matches the specificity of daisyUI's dark rule. */
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
+  :root:not([data-theme]) {
     --color-primary: #e37a87;
     --color-primary-content: #2a0a13;
     --color-secondary: #ea939c;
@@ -40,10 +42,10 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) [data-theme-media="light"] {
+  [data-theme-media="light"] {
     display: none !important;
   }
-  :root:not([data-theme="light"]) [data-theme-media="dark"] {
+  [data-theme-media="dark"] {
     display: block !important;
   }
 }

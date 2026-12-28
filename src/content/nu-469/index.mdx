@@ -10,7 +10,7 @@ skills: ["Localization", "Path Planning", "Machine Learning"]
 team: 1
 ---
 
-import { Image } from "astro:assets";
+import Figure from "../../components/Figure.astro";
 import searchImg from "./search.webp";
 import lwlrImg from "./lwlr.webp";
 
@@ -37,19 +37,7 @@ A* search on a grid map plus a proportional motion controller that drives the ro
 
 **Motion controller.** Proportional control on linear velocity $v = K_v \cdot d$ and angular velocity $\omega = K_\omega \cdot \Delta\theta$, with $v$ scaled by $\cos(\Delta\theta)$ to avoid moving away from the target while turning. A collision-avoidance layer reorients on occupied next-cells.
 
-<figure class="mx-auto my-6 w-fit max-w-full">
-  <Image
-    src={searchImg}
-    alt="A* path planning result"
-    class="max-w-full"
-    loading="lazy"
-    decoding="async"
-    data-figure-img
-  />
-  <figcaption>
-    Online A* trajectories among landmarks
-  </figcaption>
-</figure>
+<Figure src={searchImg} alt="A* path planning result" caption="Online A* trajectories among landmarks" />
 
 ## Learned motion model with Locally Weighted Linear Regression (LWLR)
 
@@ -66,16 +54,4 @@ This non-parametric approach captures systematic effects that the closed-form un
 
 Moderate success.
 
-<figure class="mx-auto my-6 w-fit max-w-[36rem]">
-  <Image
-    src={lwlrImg}
-    alt="LWLR learned motion model result"
-    class="max-w-full"
-    loading="lazy"
-    decoding="async"
-    data-figure-img
-  />
-  <figcaption>
-    Learned LWLR motion model vs. the analytical unicycle baseline
-  </figcaption>
-</figure>
+<Figure src={lwlrImg} alt="LWLR learned motion model result" caption="Learned LWLR motion model vs. the analytical unicycle baseline" class="mx-auto my-6 w-fit max-w-[36rem]" />
