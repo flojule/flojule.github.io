@@ -1,7 +1,7 @@
 export interface SocialLinks {
-  github?: string;
-  linkedin?: string;
-  resume?: string;
+  github: string;
+  linkedin: string;
+  resume: string;
 }
 export interface EducationEntry {
   school: string;
@@ -44,7 +44,7 @@ export const siteConfig: SiteConfig = {
     github: "https://github.com/flojule",
     linkedin: "https://linkedin.com/in/flojule",
     // Viewer params are applied by the PDF overlay, not stored here.
-    resume: `${import.meta.env.BASE_URL}docs/FlorianJule_resume.pdf`,
+    resume: "/docs/FlorianJule_resume.pdf",
   },
   ogImage: "/og.webp",
 };

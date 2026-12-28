@@ -8,10 +8,9 @@ skills: ["ROS 2", "C++", "SLAM"]
 team: 1
 sourceLink: "https://github.com/ME495-Navigation/slam-flojule"
 video: "/videos/slam/real_slam_wide_10x.webm"
-cardVideo: "/videos/slam/real_slam_wide_10x_card.webm"
 ---
 
-import { Image } from "astro:assets";
+import Figure from "../../components/Figure.astro";
 import realSlamImg from "./real_slam.webp";
 
 I built a full Simultaneous Localization and Mapping (SLAM) stack from the ground up for a TurtleBot3 differential-drive robot in ROS 2. The robot uses a Light Detection and Ranging (LiDAR) sensor to detect cylindrical landmarks and maintains a joint estimate of its own pose and all landmark positions with an Extended Kalman Filter (EKF).
@@ -93,16 +92,4 @@ The filter was deployed on a physical TurtleBot3 navigating an environment of cy
 | **SLAM** | −0.016 | −0.001 | −0.018 |
 | Odometry | 0.131 | −0.005 | −0.040 |
 
-<figure class="mx-auto my-6 w-fit max-w-full">
-  <Image
-    src={realSlamImg}
-    alt="Real-world SLAM result: SLAM estimate, odometry, and landmarks in RViz"
-    class="max-w-full"
-    loading="lazy"
-    decoding="async"
-    data-figure-img
-  />
-  <figcaption>
-    SLAM estimate (green) vs. odometry (blue) after a full loop
-  </figcaption>
-</figure>
+<Figure src={realSlamImg} alt="Real-world SLAM result: SLAM estimate, odometry, and landmarks in RViz" caption="SLAM estimate (green) vs. odometry (blue) after a full loop" />

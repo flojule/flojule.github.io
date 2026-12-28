@@ -14,7 +14,7 @@ interface Props {
   description: string;
   startDate: Date;
   endDate?: Date;
-  image: ImageMetadata | string;
+  image: ImageMetadata;
   imagePosition?: string;
   imageFit?: "cover" | "contain";
   imageCaption?: string;
@@ -41,14 +41,9 @@ const {
   sourceLink,
 } = Astro.props;
 
-const hasSkills = skills && skills.length > 0;
-// Frontmatter images may be a remote URL string instead of an imported asset.
-// Imported assets go through the pipeline so neither the social card nor the
-// video poster serves the multi-MB original.
-const ogImage =
-  typeof image === "string"
-    ? image
-    : image && (await getImage({ src: image, width: 1200, format: "webp" })).src;
+// Resized so neither the social card nor the video poster serves the multi-MB original.
+const ogImage = (await getImage({ src: image, width: 1200, format: "webp" })).src;
+const linkClass = "inline-flex items-center gap-2 font-medium text-base-content/70 hover:text-primary transition-colors";
 ---
 
 <Layout title={`${siteConfig.name} - ${title}`} description={description} image={ogImage}>
@@ -60,7 +55,6 @@ const ogImage =
         <figure class="mb-6 rounded-2xl overflow-hidden">
           <video
             data-autoplay
-            data-primary-video
             muted
             loop
             playsinline
@@ -73,31 +67,19 @@ const ogImage =
             Your browser does not support this video format.
           </video>
         </figure>
-      ) : image && (
-        <figure class="mb-6 rounded-2xl overflow-hidden" data-zoom={imageFit === "contain" && typeof image !== "string" && image.width > 900 ? "" : undefined}>
-          {typeof image === "string" ? (
-            // Remote URLs skip the image pipeline, so they cannot be given a srcset.
-            <img
-              src={image}
-              alt={title}
-              class="w-full aspect-video object-cover"
-              style={imagePosition && `object-position: ${imagePosition}`}
-              loading="eager"
-              fetchpriority="high"
-            />
-          ) : (
-            <Image
-              src={image}
-              alt={imageCaption ?? title}
-              class:list={["w-full aspect-video rounded-2xl", imageFit === "contain" ? "object-contain bg-white" : "object-cover"]}
-              style={imagePosition && `object-position: ${imagePosition}`}
-              width={1200}
-              widths={[640, 896, 1200]}
-              sizes="(min-width: 1024px) 56rem, 100vw"
-              loading="eager"
-              fetchpriority="high"
-            />
-          )}
+      ) : (
+        <figure class="mb-6 rounded-2xl overflow-hidden" data-zoom={imageFit === "contain" && image.width > 900 ? "" : undefined}>
+          <Image
+            src={image}
+            alt={imageCaption ?? title}
+            class:list={["w-full aspect-video rounded-2xl", imageFit === "contain" ? "object-contain bg-white" : "object-cover"]}
+            style={imagePosition && `object-position: ${imagePosition}`}
+            width={1200}
+            widths={[640, 896, 1200]}
+            sizes="(min-width: 1024px) 56rem, 100vw"
+            loading="eager"
+            fetchpriority="high"
+          />
           {imageCaption && (
             <figcaption class="mt-1 text-center text-xs tracking-wide text-base-content/70 sm:text-sm">{imageCaption}</figcaption>
           )}
@@ -129,7 +111,7 @@ const ogImage =
                   href={sourceLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center gap-2 font-medium text-base-content/70 hover:text-primary transition-colors"
+                  class={linkClass}
                 >
                   <GithubIcon class="size-[18px]" />
                   View Source
@@ -146,7 +128,7 @@ const ogImage =
                   href={demoLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center gap-2 font-medium text-base-content/70 hover:text-primary transition-colors"
+                  class={linkClass}
                 >
                   <ExternalLink class="size-4" />
                   {demoLabel}
@@ -156,18 +138,12 @@ const ogImage =
           }
         </div>
 
-        {
-          hasSkills && (
-            <>
-              <span class="hidden text-base-content/30 sm:inline">|</span>
-              <div class="flex w-full flex-wrap gap-x-3 gap-y-2 sm:contents">
-                {skills.map((skill) => (
-                  <SkillBadge skill={skill} />
-                ))}
-              </div>
-            </>
-          )
-        }
+        <span class="hidden text-base-content/30 sm:inline">|</span>
+        <div class="flex w-full flex-wrap gap-x-3 gap-y-2 sm:contents">
+          {skills.map((skill) => (
+            <SkillBadge skill={skill} />
+          ))}
+        </div>
       </div>
     </header>
 
@@ -185,19 +161,17 @@ const ogImage =
 
 <script>
   // Opens every unlinked article image in the photo viewer.
-  document.addEventListener("astro:page-load", () => {
-    const images = document.querySelectorAll<HTMLImageElement>(".prose-content img, figure[data-zoom] img");
-    for (const image of images) {
-      if (image.closest("a, video")) continue;
-      const link = document.createElement("a");
-      link.href = image.src;
-      link.dataset.photoLightbox = "project";
-      link.setAttribute("aria-label", image.alt || "Enlarge image");
-      link.className = "block cursor-zoom-in";
-      image.replaceWith(link);
-      link.append(image);
-    }
-  });
+  const images = document.querySelectorAll<HTMLImageElement>(".prose-content img, figure[data-zoom] img");
+  for (const image of images) {
+    if (image.closest("a, video")) continue;
+    const link = document.createElement("a");
+    link.href = image.src;
+    link.dataset.photoLightbox = "project";
+    link.setAttribute("aria-label", image.alt || "Enlarge image");
+    link.className = "block cursor-zoom-in";
+    image.replaceWith(link);
+    link.append(image);
+  }
 </script>
 
 <style is:global>

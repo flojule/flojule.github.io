@@ -7,7 +7,7 @@ endDate: "2021-12-31"
 skills: ["Composites", "Mechanical Systems", "Integration"]
 ---
 
-import { Image } from "astro:assets";
+import Figure from "../../components/Figure.astro";
 import aircraftImg from "./2.0.webp";
 
 import YouTube from '../../components/YouTube.astro';
@@ -25,18 +25,6 @@ I was responsible for the tail and wing-tip nacelles across the full development
 - **Integration** — aircraft-level integration
 - **Flight test** — flight test support campaign
 
-<figure class="mx-auto my-6 w-fit max-w-full">
-  <Image
-    src={aircraftImg}
-    alt="Joby S4-2.0"
-    class="max-w-full"
-    loading="lazy"
-    decoding="async"
-    data-figure-img
-  />
-  <figcaption>
-    S4-2.0 pre-production aircraft
-  </figcaption>
-</figure>
+<Figure src={aircraftImg} alt="Joby S4-2.0" caption="S4-2.0 pre-production aircraft" />
 
 <YouTube url="https://youtu.be/OAKCbpwmrgI?si=G8wT3AkFv3n3pZG4" />

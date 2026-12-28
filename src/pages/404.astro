@@ -47,3 +47,11 @@ import { siteConfig } from "../config";
     </div>
   </div>
 </Layout>
+
+<script>
+  // A visitor who landed directly on a bad URL has no history to return to.
+  document.querySelector("[data-go-back]")!.addEventListener("click", () => {
+    if (window.history.length > 1) history.back();
+    else window.location.href = "/";
+  });
+</script>

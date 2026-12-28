@@ -22,9 +22,6 @@ const projects = defineCollection({
     // Team size; 1 shows "Individual" on the card.
     team: z.number().int().positive().optional(),
     video: z.string().optional(),
-    // Card thumbnails render at ~350x200 CSS px, so they get their own
-    // downscaled encode instead of pulling the full-size `video`.
-    cardVideo: z.string().optional(),
     draft: z.boolean().optional().default(false),
   }),
 });
