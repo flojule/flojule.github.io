@@ -16,7 +16,7 @@
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.13",
     "daisyui": "^5.8.3",
-    "katex": "^0.19.1",
+    "katex": "^0.19.4",
     "rehype-katex": "^7.0.1",
     "remark-math": "^6.0.0",
     "tailwindcss": "^4.3.3"
